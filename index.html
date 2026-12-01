@@ -16,11 +16,12 @@ canvas{display:block;width:100%;height:100%}
 #ov{position:fixed;inset:0;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px}
 #ov video{max-width:100%;max-height:80%}
 #back{font:14px ui-monospace,Menlo,Consolas,monospace;color:#fff;background:#2e7d32;border:0;border-radius:20px;padding:10px 18px;display:none;cursor:pointer}
+#tag .ig,#ov .ig{display:inline-block;margin-top:14px;font:14px ui-monospace,Menlo,Consolas,monospace;color:#fff;background:linear-gradient(45deg,#f09433,#dc2743,#bc1888);border-radius:20px;padding:10px 18px;text-decoration:none}
 </style></head>
 <body><canvas id="c"></canvas>
 <button id="go">tap to continue 💌</button>
-<div id="ov"><video id="v" src="after.mp4" playsinline controls></video><button id="back">replay the tree 🎄</button></div>
-<div id="tag"><div class="to">to: ccharm.z</div><div class="from">from: sean</div><div class="msg crush">crush mo na naman ako hahahahahahahahwhahahahahahaha ok lang crush din naman kita, luh gangsta raw siya o</div></div>
+<div id="ov"><video id="v" src="after.mp4" playsinline controls></video><button id="back">replay the tree 🎄</button><a class="ig" href="https://instagram.com/shanjcob" target="_blank" rel="noopener">reply to sean on instagram 💌</a></div>
+<div id="tag"><div class="to">to: ccharm.z</div><div class="from">from: sean</div><div class="msg crush">crush mo na naman ako hahahahahahahahwhahahahahahaha ok lang crush din naman kita, luh gangsta raw siya o</div><a class="ig" href="https://instagram.com/shanjcob" target="_blank" rel="noopener">reply to sean on instagram 💌</a></div>
 <script>
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');
 let W,H;
@@ -85,7 +86,7 @@ function frame(now){
   const dt=(now-last)/1000; last=now;
   const T=((now-t0)/1000)%LOOP, ang=T*0.5;
   go.style.opacity=go.style.pointerEvents=(T>10)?1:0;if(T<=10)go.style.pointerEvents='none';else go.style.pointerEvents='auto';
-  document.getElementById('tag').style.opacity=(T>9.5&&T<LOOP-1.2)?1:0;
+  const on=(T>9.5&&T<LOOP-1.2);const tg=document.getElementById('tag');tg.style.opacity=on?1:0;tg.style.pointerEvents=on?'auto':'none';
   ctx.globalAlpha=1; ctx.fillStyle='#000'; ctx.fillRect(0,0,W,H);
   const fade=Math.min(1,T/0.4,(LOOP-T)/1.2); ctx.globalAlpha=fade;
   // snow
