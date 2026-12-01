@@ -12,8 +12,14 @@ canvas{display:block;width:100%;height:100%}
 #tag .from{color:#ef5350;font-size:16px;margin-bottom:10px}
 #tag .msg{max-width:320px;margin:0 auto;color:#cfd8dc}
 #tag .crush{color:#f8bbd0;font-style:italic;margin-bottom:10px;word-break:break-word}
+#go{position:fixed;top:calc(env(safe-area-inset-top,0px) + 18px);right:18px;font:14px ui-monospace,Menlo,Consolas,monospace;color:#fff;background:#c62828;border:0;border-radius:20px;padding:10px 16px;opacity:0;pointer-events:none;transition:opacity 1s;cursor:pointer}
+#ov{position:fixed;inset:0;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+#ov video{max-width:100%;max-height:80%}
+#back{font:14px ui-monospace,Menlo,Consolas,monospace;color:#fff;background:#2e7d32;border:0;border-radius:20px;padding:10px 18px;display:none;cursor:pointer}
 </style></head>
 <body><canvas id="c"></canvas>
+<button id="go">tap to continue 💌</button>
+<div id="ov"><video id="v" src="after.mp4" playsinline controls></video><button id="back">replay the tree 🎄</button></div>
 <div id="tag"><div class="to">to: ccharm.z</div><div class="from">from: sean</div><div class="msg crush">crush mo na naman ako hahahahahahahahwhahahahahahaha ok lang crush din naman kita, luh gangsta raw siya o</div></div>
 <script>
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');
@@ -69,11 +75,16 @@ for(let g=0;g<5;g++){
 // snow
 const snow=Array.from({length:130},()=>({x:Math.random(),y:Math.random(),v:rnd(.02,.07),s:rnd(.6,1.6)}));
 
+const go=document.getElementById('go'),ov=document.getElementById('ov'),v=document.getElementById('v'),back=document.getElementById('back');
+go.onclick=()=>{ov.style.display='flex';back.style.display='none';v.currentTime=0;v.play()};
+v.onended=()=>{back.style.display='block'};
+back.onclick=()=>{v.pause();ov.style.display='none'};
 let t0=performance.now(), last=t0;
 const LOOP=18;
 function frame(now){
   const dt=(now-last)/1000; last=now;
   const T=((now-t0)/1000)%LOOP, ang=T*0.5;
+  go.style.opacity=go.style.pointerEvents=(T>10)?1:0;if(T<=10)go.style.pointerEvents='none';else go.style.pointerEvents='auto';
   document.getElementById('tag').style.opacity=(T>9.5&&T<LOOP-1.2)?1:0;
   ctx.globalAlpha=1; ctx.fillStyle='#000'; ctx.fillRect(0,0,W,H);
   const fade=Math.min(1,T/0.4,(LOOP-T)/1.2); ctx.globalAlpha=fade;
